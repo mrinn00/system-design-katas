@@ -42,10 +42,6 @@ class TokenBucket {
         }
         return false
     }
-
-
-
-
 }
 
 const rateLimiter = new TokenBucket(5, 1)
