@@ -7,7 +7,7 @@
 // refillRate
 // lastRefilled
 
-class TokenBucket {
+export class TokenBucket {
     private tokens: number
     private lastRefilled: number = Date.now()
     private refillRatePerSeconds: number
@@ -42,11 +42,4 @@ class TokenBucket {
         }
         return false
     }
-}
-
-const rateLimiter = new TokenBucket(5, 1)
-
-for (let i = 0; i < 6; i++) {
-    console.log(rateLimiter.allowRequest())
-    
 }
