@@ -33,7 +33,17 @@ Small, standalone projects (30–60 minutes each) for building skills and knowle
 ### LRU cache
 - [ ] `get` and `put` in O(1) using a Map
 
+### Job queue (long-running tasks)
+- [ ] API accepts a job and returns a job ID right away
+- [ ] Worker processes jobs in the background; status endpoint shows pending, done or failed
+
+### Contention
+- [ ] Two users book the last seat at the same moment; only one succeeds (transaction or lock)
+
 ## Katas: bonus
+
+### Real-time updates
+- [ ] Server pushes live updates to the browser with server-sent events or WebSockets
 
 ### Retry with exponential backoff
 - [ ] `fetchWithRetry` with 1s, 2s, 4s delays plus jitter

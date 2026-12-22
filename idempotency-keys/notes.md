@@ -1,0 +1,1 @@
+- POST is not idempotent but GET, PUT and DELETE are
