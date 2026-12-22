@@ -30,6 +30,12 @@ app.post('/orders', (req, res) => {
     const duplicateItem = IdempotencyKeyStorage.get(key)
 
     if (duplicateItem) {
+        if (req.body.item !== duplicateItem.body.item) {
+            res.status(422).json({
+                error: "422 Unprocessable Content",
+                message: "Server could not complete the request"
+            })
+        }
         res.status(duplicateItem.status).json(duplicateItem.body)
         return
     }
