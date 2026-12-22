@@ -7,6 +7,8 @@
 // refillRate
 // lastRefilled
 
+import { RateLimiterHeaders } from "./rateLimiterHeaders"
+
 export class TokenBucket {
     private tokens: number
     private lastRefilled: number = Date.now()
@@ -33,13 +35,13 @@ export class TokenBucket {
     }
 
     // function to allow request or not
-    allowRequest(): boolean {
+    allowRequest(): RateLimiterHeaders {
         this.#refill()
         
         if (this.tokens >= 1) {
             this.tokens -= 1
-            return true
+            return {allowed: true, remainingTokens: Math.floor(this.tokens)}
         }
-        return false
+        return {allowed: false, remainingTokens: Math.floor(this.tokens)}
     }
 }

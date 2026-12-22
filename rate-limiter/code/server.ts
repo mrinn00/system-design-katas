@@ -8,20 +8,29 @@
 
 import express from 'express'
 import { RateLimiter } from './rateLimiter'
+import { RateLimiterHeaders } from './rateLimiterHeaders'
 
 const app = express()
-const rateLimiter = new RateLimiter(10, 1)
+const LIMIT = 10
+const RATE = 1
+const rateLimiter = new RateLimiter(LIMIT, RATE)
 
 // middleware
 app.use((req, res, next) => {
     const clientId = req.ip ?? 'unknown'
-    if (!rateLimiter.allowRequest(clientId)) {
+    const isClientRequestAllowed = rateLimiter.allowRequest(clientId)
+    if (isClientRequestAllowed.allowed === false) {
         res.status(429).json({
             error: "Too Many Requests",
             message: "Rate Limit exceeded. Please try again later"
         })
         return 
     }
+    res.set({ // curl -i to see these
+        'X-RateLimit-Limit': String(LIMIT),
+        'X-RateLimit-Remaining': isClientRequestAllowed.remainingTokens
+
+    })
     next()
 })
 
