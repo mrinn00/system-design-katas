@@ -1,4 +1,4 @@
-import express from 'express'
+import express, {Request, Response, NextFunction} from 'express'
 
 const app = express()
 const PORT = 3000
@@ -14,10 +14,9 @@ type ResponseBody = {
 
 const IdempotencyKeyStorage: Map<string, ResponseBody> = new Map()
 
-app.use(express.json())
-
-app.post('/orders', (req, res) => {
+function idempotency (req: Request, res: Response, next: NextFunction) {
     const key = req.get('Idempotency-Key') || ''
+    const duplicateItem = IdempotencyKeyStorage.get(key)
 
     if (!key) {
         res.status(400).json({
@@ -26,8 +25,6 @@ app.post('/orders', (req, res) => {
         })
         return
     }
-
-    const duplicateItem = IdempotencyKeyStorage.get(key)
 
     if (duplicateItem) {
         if (req.body.item !== duplicateItem.body.item) {
@@ -40,12 +37,24 @@ app.post('/orders', (req, res) => {
         return
     }
 
+    const originalJson = res.json.bind(res)
+    res.json = (body) => {
+        IdempotencyKeyStorage.set(key, { status: res.statusCode, body })
+        return originalJson(body)
+    }
+    next();
+
+}
+
+app.use(express.json())
+
+
+
+app.post('/orders', idempotency, (req, res) => {
     const {item} = req.body
     const id = crypto.randomUUID()
     items.set(id, item)
     res.status(201).json({id, item})
-    const responseBody: ResponseBody = {status: res.statusCode, body: {id: id, item: item}}
-    IdempotencyKeyStorage.set(key, responseBody)
 })
 
 app.get('/orders', (req, res) => {
