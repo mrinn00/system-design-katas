@@ -38,10 +38,10 @@ export class TokenBucket {
     allowRequest(): RateLimiterHeaders {
         this.#refill()
         
-        if (this.tokens >= 1) {
+        const allowed = this.tokens >= 1
+        if (allowed) {
             this.tokens -= 1
-            return {allowed: true, remainingTokens: Math.floor(this.tokens)}
         }
-        return {allowed: false, remainingTokens: Math.floor(this.tokens)}
+        return {allowed, remainingTokens: Math.floor(this.tokens)}
     }
 }
