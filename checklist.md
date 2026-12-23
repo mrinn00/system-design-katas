@@ -17,8 +17,8 @@ Small, standalone projects (30–60 minutes each) for building skills and knowle
 ## Katas: core
 
 ### Idempotency keys
-- [ ] Middleware that saves and replays the response for each Idempotency-Key
-- [ ] 409 for duplicate requests that are still in flight
+- [x] Middleware that saves and replays the response for each Idempotency-Key
+- [x] 409 for duplicate requests that are still in flight
 - [ ] Store keys in Redis and test with two servers *(later)*
 
 ### Concurrency-limited pool
