@@ -22,7 +22,8 @@ Small, standalone projects (30–60 minutes each) for building skills and knowle
 - [ ] Store keys in Redis and test with two servers *(later)*
 
 ### Concurrency-limited pool
-- [ ] Run N async tasks with at most K running at once
+- [x] Run N async tasks with at most K running at once
+- [ ] Solo: `createLimit(K)` that returns `limit(fn)`, where tasks arrive over time and wait in a queue (like `p-limit`)
 
 ### Stale-response autocomplete
 - [ ] Search box where an older, slower response never overwrites a newer one

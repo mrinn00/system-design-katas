@@ -23,8 +23,10 @@ async function runWithLimit<T>(tasks: (() => Promise<T>)[], limit: number): Prom
     let nextIndex = 0
 
     // worker only does one task at a time
+    // each worker runs one task at a time, then grabs the next one until none are left
     async function worker() {
         while (nextIndex < tasks.length) {
+            // grab the index and increment before the await, so no two workers take the same task
             const i = nextIndex
             nextIndex += 1;
             const result = await tasks[i]()
